@@ -1,0 +1,14 @@
+name: project board
+
+# Keeps the OneCX Agent Workflow board (https://github.com/orgs/onecx/projects/12)
+# in step with this repository's Issues; see onecx/ci-common, "Project board sync".
+# Run it once by hand (workflow_dispatch) to add every open Issue.
+on:
+  issues:
+    types: [opened, reopened, labeled, unlabeled, closed]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    uses: onecx/ci-common/.github/workflows/project-board-sync.yml@v1
+    secrets: inherit
